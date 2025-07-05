@@ -1,0 +1,33 @@
+
+Agentic AI Overview
+===================
+
+Introduction
+------------
+Agentic AI refers to artificial intelligence systems that possess a form of agency — meaning they can set goals, make decisions, and take actions autonomously in pursuit of those goals. Unlike traditional AI systems that follow fixed instructions or react passively to inputs, agentic AI systems are designed to exhibit initiative and self-directed behavior.
+
+Key Characteristics of Agentic AI
+---------------------------------
+1. Goal-Directed Behavior: Agentic AI systems are capable of setting, prioritizing, and pursuing goals.
+2. Autonomy: These systems make decisions independently, without requiring constant human oversight.
+3. Reasoning and Planning: Agentic AI can devise plans and adapt them based on changing circumstances.
+4. Interaction: They may proactively interact with other agents, systems, or humans to achieve their objectives.
+
+Applications
+------------
+- Autonomous robotics
+- AI personal assistants
+- Decision support systems
+- Multi-agent simulations
+- Automated research tools
+
+Challenges and Considerations
+-----------------------------
+The development of agentic AI raises several ethical, safety, and governance issues:
+- Ensuring alignment with human values
+- Preventing unintended consequences
+- Managing autonomous decision-making authority
+
+Conclusion
+----------
+Agentic AI represents a shift from reactive, tool-like systems to AI entities capable of proactive and autonomous behavior. While offering powerful new capabilities, it demands careful design and oversight to ensure its alignment with human intentions and societal well-being.
