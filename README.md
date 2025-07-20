@@ -1,67 +1,146 @@
-Prerequisites
-Before setting up the project, ensure you have the following installed:
+# 🧠 Market Research Agent (Agentic RAG + Cohere + Web)
 
-Python 3.8 or higher
-pip (Python package manager)
+This project is a **console-based intelligent agent** that performs **real-time market research** using:
 
-Setup Instructions
-1. Download and Extract the Project Files
-Obtain the project files (e.g., via a provided zip file or direct download) and extract them to a directory on your local machine. Navigate to the project directory:
-cd path/to/insightpulse
+* 🔍 **Live web search** (via DuckDuckGo)
+* 🧠 **Cohere's Command-R+ LLM** for reasoning and summarization
+* 📚 **Agentic RAG architecture**: dynamic reasoning, adaptive retrieval, and document grounding
+* ✅ 100% open source and free-tier tools
 
-2. Create a Virtual Environment
-Set up a virtual environment to manage dependencies:
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+---
 
-3. Install Dependencies
-Install the required Python packages listed in requirements.txt:
+## 📁 Folder Structure
+
+```
+DEMO 2/
+├── market_research_agent_web.py       # Main agent logic
+├── .env                               # Contains API keys (not committed)
+├── requirements.txt                   # Required dependencies
+├── env4/                              # Python virtual environment
+```
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone the Repo or Navigate to Folder
+
+Ensure you're in:
+
+```
+D:\Agentic AI Course\Module 5\DEMO\demo 2
+```
+
+### 2. Create `.env` file
+
+Create a file named `.env` and add your Cohere API key:
+
+```
+COHERE_API_KEY=your_cohere_api_key_here
+```
+
+You can get a free API key from: [https://dashboard.cohere.com/api-keys](https://dashboard.cohere.com/api-keys)
+
+### 3. Activate Virtual Environment
+
+If not already created:
+
+```bash
+python -m venv env4
+```
+
+Activate:
+e.g path
+```bash
+D:\Agentic AI Course\Module 5\DEMO\demo 2\env4\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-The requirements.txt file includes:
+### 5. Run the Agent
 
-llama-index
-pandas
-google-generativeai
+```bash
+python market_research_agent_web.py
+```
+
+---
+
+## 🧠 How It Works
+
+1. **User enters a market research question**
+2. Agent performs a **live web search** using DuckDuckGo
+3. Top 3 URLs are fetched, cleaned, and summarized
+4. These are sent to **Cohere's RAG LLM (`command-r-plus`)**
+5. Agent returns a **concise, reasoned answer**
+
+### Example Interaction
+
+```
+🧑‍💼 Enter your market research question (or 'exit'): What are the latest AI trends in retail?
+
+📘 Retrieved:
+- https://example1.com
+- https://example2.com
+- https://example3.com
+
+🤖 Agentic RAG Answer:
+"Recent AI trends in retail include the use of LLM-powered customer service chatbots, predictive inventory optimization, and hyper-personalized marketing through AI insights."
+```
+
+---
+
+## 💡 Agentic RAG Concepts Used
+
+* **Live retrieval** from external sources
+* **Dynamic reasoning** based on real-time content
+* **Multi-step agent architecture** (retrieval + generation)
+* **Document-grounded generation** (not hallucinated)
+
+---
+
+## 🛠 Tech Stack
+
+| Component      | Tool / API          |
+| -------------- | ------------------- |
+| Language Model | Cohere (Command-R+) |
+| Web Search     | DuckDuckGo (HTML)   |
+| Env Handling   | `python-dotenv`     |
+| Parsing        | `beautifulsoup4`    |
+| HTTP           | `requests`          |
+
+---
+
+## ✅ Requirements
+
+```
+cohere
+requests
+beautifulsoup4
 python-dotenv
+```
 
-4. Set Up Environment Variables
-Create a .env file in the project root directory and add your Google API key for Gemini models:
-GOOGLE_API_KEY=<your-google-api-key>
+Installed via:
 
-To obtain a Google API key, visit the Google Cloud Console, create a project, enable the Gemini API, and generate an API key.
-5. Generate Dummy Sales Data
-Run the Dummy_Sales_Data.py script to create a synthetic dataset (sales_data.csv) for the demo:
-python Dummy_Sales_Data.py
+```bash
+pip install -r requirements.txt
+```
 
-This script generates sales records with fields like OrderID, Date, Region, Product, Category, Quantity, UnitPrice, and TotalSale.
-6. Run the Application
-Execute the main script sales_analysis_agent.py to start the InsightPulse command-line interface:
-python sales_analysis_agent.py
+---
 
-The application will start, and you can interact with it by entering natural language queries (e.g., "What is the total sales for Laptops in South in 2024?").
-Usage
+## 📌 To Do (Next Steps)
 
-Querying: Enter natural language queries to analyze sales data (e.g., "What is the average unit price of Monitors in 2023?").
-View History: Type history to see the last 5 queries and their responses.
-Exit: Type exit to quit the application.
+* [ ] Add conversation memory
+* [ ] Add fallback search (Bing or Google via SerpAPI)
+* [ ] Streamlit or Gradio UI
+* [ ] PDF/CSV output generation
+* [ ] Pluggable tools (charts, visual summaries)
 
-Project Structure
+---
 
-sales_analysis_agent.py: Main script for indexing, agent creation, and query handling.
-Dummy_Sales_Data.py: Script to generate synthetic sales data.
-sales_data.csv: Generated dataset used for analysis.
-requirements.txt: Lists project dependencies.
-.env: Stores environment variables (e.g., Google API key).
-index_storage/: Directory for persisting the VectorStoreIndex.
+## 📃 License
 
-Troubleshooting
-
-Missing API Key: Ensure the GOOGLE_API_KEY is correctly set in the .env file.
-Dependency Issues: Verify that all dependencies are installed by running pip install -r requirements.txt.
-File Not Found: Ensure sales_data.csv is generated by running Dummy_Sales_Data.py before starting the application.
-
-Additional Resources
-
-For detailed documentation, refer to the InsightPulse Documentation included in the project.
-To enhance the user experience, consider implementing the suggested web-based UI using React and Tailwind CSS, as outlined in the documentation.
+This project is open source and free to use for educational and non-commercial use.
