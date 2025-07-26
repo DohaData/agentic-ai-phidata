@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "agentic-ai-web-agent"
+name = "agentic-ai-langgraph"
 version = "0.1.0"
 description = ""
 authors = ["dkaddaf_expedia <dkaddaf@expediagroup.com>"]
@@ -8,16 +8,12 @@ package-mode = false  # move this to the bottom of this block
 
 [tool.poetry.dependencies]
 python = "^3.11"
-llama-index = "=0.11.17"
-llama-index-llms-gemini = "0.3.6"
-llama-index-embeddings-gemini = "0.2.1"
-python-dotenv = "1.0.1"
-pandas = "2.2.3"
-google-generativeai = ">=0.5.2,<0.6.0"
-cohere = "^5.16.1"
-requests = "^2.32.4"
-beautifulsoup4 = "^4.13.4"
-gradio = "^5.38.0"
+streamlit = ">=1.30.0"
+langchain = ">=0.1.14"
+langchain-groq = ">=0.1.4"
+langgraph = ">=0.0.35"
+python-dotenv = ">=1.0.0"
+requests = ">=2.31.0"
 
 [build-system]
 requires = ["poetry-core"]

@@ -1,146 +1,107 @@
-# 🧠 Market Research Agent (Agentic RAG + Cohere + Web)
+# FinAdvise - Personal Finance Assistant
+FinAdvise is a Streamlit-based AI-powered finance assistant designed to simplify personal finance management. It enables users to track expenses, access real-time stock information via the Alpha Vantage API, view budget summaries, and receive personalized financial advice through a conversational interface. Powered by LangGraph and the Groq API, FinAdvise maintains user context across sessions, provides empathetic and clear responses, and includes a Human-in-the-Loop (HITL) mechanism for high-risk queries.
+Features
 
-This project is a **console-based intelligent agent** that performs **real-time market research** using:
+User Profile Collection: Gathers user details (age, income, goals, risk tolerance) for tailored responses.
+Real-Time Stock Data: Fetches stock prices using Alpha Vantage API with robust symbol extraction and error handling.
+Intent Detection: Classifies queries into profile updates, stock queries, expense tracking, budget summaries, or advice.
+Memory Management:
+Short-term memory for in-session context (e.g., previous intents).
+Long-term memory for cross-session continuity (e.g., past advice).
 
-* 🔍 **Live web search** (via DuckDuckGo)
-* 🧠 **Cohere's Command-R+ LLM** for reasoning and summarization
-* 📚 **Agentic RAG architecture**: dynamic reasoning, adaptive retrieval, and document grounding
-* ✅ 100% open source and free-tier tools
 
----
+Human-in-the-Loop (HITL): Flags high-risk queries (e.g., "liquidate retirement account") for simulated human review.
+Empathetic Responses: Uses clear, jargon-free language for users with limited financial literacy.
+Debugging: Includes logging to troubleshoot API issues.
 
-## 📁 Folder Structure
+Prerequisites
 
-```
-DEMO 2/
-├── market_research_agent_web.py       # Main agent logic
-├── .env                               # Contains API keys (not committed)
-├── requirements.txt                   # Required dependencies
-├── env4/                              # Python virtual environment
-```
+Python: Version 3.8 or higher.
+Virtual Environment: Recommended to isolate dependencies.
+API Keys:
+Groq API key (for LLM).
+Alpha Vantage API key (for stock data).
 
----
 
-## ⚙️ Setup Instructions
 
-### 1. Clone the Repo or Navigate to Folder
+Setup Instructions
 
-Ensure you're in:
+Clone the Repository (if applicable):
+git clone <repository-url>
+cd finadvise
 
-```
-D:\Agentic AI Course\Module 5\DEMO\demo 2
-```
 
-### 2. Create `.env` file
+Create Virtual Environment:Create a virtual environment named env4:
+python3 -m venv env4
 
-Create a file named `.env` and add your Cohere API key:
 
-```
-COHERE_API_KEY=your_cohere_api_key_here
-```
+Activate Virtual Environment:
 
-You can get a free API key from: [https://dashboard.cohere.com/api-keys](https://dashboard.cohere.com/api-keys)
+On macOS/Linux:source env4/bin/activate
 
-### 3. Activate Virtual Environment
 
-If not already created:
+On Windows:env4\Scripts\activate
 
-```bash
-python -m venv env4
-```
 
-Activate:
-e.g path
-```bash
-D:\Agentic AI Course\Module 5\DEMO\demo 2\env4\Scripts\activate
-```
 
-### 4. Install Dependencies
 
-```bash
+Install Dependencies:Install required packages from requirements.txt:
 pip install -r requirements.txt
-```
 
-### 5. Run the Agent
+Contents of requirements.txt:
+streamlit>=1.30.0
+langchain>=0.1.14
+langchain_groq>=0.1.4
+langgraph>=0.0.35
+python-dotenv>=1.0.0
+requests>=2.31.0
 
-```bash
-python market_research_agent_web.py
-```
 
----
+Set Up Environment Variables:Create a .env file in the project root with your API keys:
+GROQ_API_KEY=<your-groq-api-key>
+ALPHA_VANTAGE_API_KEY=<your-alpha-vantage-api-key>
 
-## 🧠 How It Works
 
-1. **User enters a market research question**
-2. Agent performs a **live web search** using DuckDuckGo
-3. Top 3 URLs are fetched, cleaned, and summarized
-4. These are sent to **Cohere's RAG LLM (`command-r-plus`)**
-5. Agent returns a **concise, reasoned answer**
+Run the Application:Start the Streamlit app:
+streamlit run app.py
 
-### Example Interaction
+Access the app at http://localhost:8501 in your browser.
 
-```
-🧑‍💼 Enter your market research question (or 'exit'): What are the latest AI trends in retail?
+Deactivate Virtual Environment (when done):
+deactivate
 
-📘 Retrieved:
-- https://example1.com
-- https://example2.com
-- https://example3.com
 
-🤖 Agentic RAG Answer:
-"Recent AI trends in retail include the use of LLM-powered customer service chatbots, predictive inventory optimization, and hyper-personalized marketing through AI insights."
-```
 
----
+Usage
 
-## 💡 Agentic RAG Concepts Used
+Interface: Use the chat-based UI to:
+Check stock prices (e.g., "What’s the price of AAPL stock?").
+Track expenses (e.g., "Add $50 for groceries").
+Request budget summaries (e.g., "Show my budget").
+Seek financial advice (e.g., "How should I save for a house?").
+Share profile details (e.g., "I’m 30 and earn $50,000").
 
-* **Live retrieval** from external sources
-* **Dynamic reasoning** based on real-time content
-* **Multi-step agent architecture** (retrieval + generation)
-* **Document-grounded generation** (not hallucinated)
 
----
+Example Prompt:What’s a good budget plan for someone my age who earns $50,000 a year and wants to save for a car?
 
-## 🛠 Tech Stack
 
-| Component      | Tool / API          |
-| -------------- | ------------------- |
-| Language Model | Cohere (Command-R+) |
-| Web Search     | DuckDuckGo (HTML)   |
-| Env Handling   | `python-dotenv`     |
-| Parsing        | `beautifulsoup4`    |
-| HTTP           | `requests`          |
+High-Risk Queries: Queries like "Should I liquidate my retirement account?" trigger a simulated HITL response.
 
----
+Project Structure
+finadvise/
+├── env4/                   # Virtual environment directory
+├── .env                    # Environment variables (API keys)
+├── app.py                  # Main Streamlit application
+├── requirements.txt        # Python dependencies
+├── README.md               # Project overview and setup
+├── FinAdvise_Documentation.md  # Detailed documentation
+└── .gitignore              # Excludes env4/, .env
 
-## ✅ Requirements
-
-```
-cohere
-requests
-beautifulsoup4
-python-dotenv
-```
-
-Installed via:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 📌 To Do (Next Steps)
-
-* [ ] Add conversation memory
-* [ ] Add fallback search (Bing or Google via SerpAPI)
-* [ ] Streamlit or Gradio UI
-* [ ] PDF/CSV output generation
-* [ ] Pluggable tools (charts, visual summaries)
-
----
-
-## 📃 License
-
-This project is open source and free to use for educational and non-commercial use.
+Notes:
+Stock Data: Uses Alpha Vantage API for real-time stock prices. Free tier limits to 5 calls/minute; monitor usage or upgrade for higher limits.
+Debugging: Check terminal logs for API response details or errors (e.g., rate limits, invalid symbols).
+Security: Store API keys in .env to avoid hardcoding.
+Troubleshooting:
+Verify API keys in .env.
+Ensure internet connectivity for Alpha Vantage API.
+Upgrade pip if dependency issues arise: python -m pip install --upgrade pip.
