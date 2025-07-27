@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "agentic-ai-langgraph"
+name = "agentic-ai-finapp"
 version = "0.1.0"
 description = ""
 authors = ["dkaddaf_expedia <dkaddaf@expediagroup.com>"]
