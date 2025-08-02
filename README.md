@@ -1,107 +1,89 @@
-# FinAdvise - Personal Finance Assistant
-FinAdvise is a Streamlit-based AI-powered finance assistant designed to simplify personal finance management. It enables users to track expenses, access real-time stock information via the Alpha Vantage API, view budget summaries, and receive personalized financial advice through a conversational interface. Powered by LangGraph and the Groq API, FinAdvise maintains user context across sessions, provides empathetic and clear responses, and includes a Human-in-the-Loop (HITL) mechanism for high-risk queries.
-Features
+Data Analysis Agent with Agno
+🔍 Overview
+This is a low-code AI application built with Agno (formerly Phidata), designed to analyze CSV files, summarize key statistics, embed metadata, and retrieve similar datasets using semantic search. It leverages Google Gemini for natural language understanding, SentenceTransformers for embeddings, and Pinecone as a vector store, all integrated through a Streamlit interface.
+📘 Scenario
+Suppose a data analyst is working with multiple CSV datasets and wants to quickly:
+•	Understand the structure and statistical summary of each dataset,
+•	Index summaries for fast semantic retrieval,
+•	Search for similar datasets based on metadata patterns.
+This tool automates that workflow — uploading a CSV file generates a summary, stores metadata embeddings in Pinecone, and enables natural language queries to retrieve similar datasets.
+🧩 Problem Statement
+Create a CSV Data Insights application that:
+•	Accepts user-uploaded CSV files,
+•	Describes the data using statistical summaries,
+•	Chunks and embeds summaries using SentenceTransformers,
+•	Stores embeddings in Pinecone for semantic search,
+•	Allows querying for similar datasets,
+•	Presents results in an easy-to-use Streamlit UI.
+________________________________________
+🛠️ Features
+•	📂 Upload and analyze CSV files
+•	📈 View detailed data summaries
+•	🧩 Chunk & embed summary metadata
+•	🧠 Store and search using Pinecone vector DB
+•	🔍 Query similar datasets with semantic search
+•	📤 Download dataset summaries as CSV
+________________________________________
+🧠 Tech Stack
+•	Phidata (Agno) – Agent framework and workflow orchestration
+•	Google Gemini API – Natural language generation
+•	SentenceTransformers – Text embedding via all-MiniLM-L6-v2
+•	Pinecone – Vector store for semantic search
+•	Streamlit – Frontend interface
+•	dotenv – Environment configuration
+________________________________________
 
-User Profile Collection: Gathers user details (age, income, goals, risk tolerance) for tailored responses.
-Real-Time Stock Data: Fetches stock prices using Alpha Vantage API with robust symbol extraction and error handling.
-Intent Detection: Classifies queries into profile updates, stock queries, expense tracking, budget summaries, or advice.
-Memory Management:
-Short-term memory for in-session context (e.g., previous intents).
-Long-term memory for cross-session continuity (e.g., past advice).
-
-
-Human-in-the-Loop (HITL): Flags high-risk queries (e.g., "liquidate retirement account") for simulated human review.
-Empathetic Responses: Uses clear, jargon-free language for users with limited financial literacy.
-Debugging: Includes logging to troubleshoot API issues.
-
-Prerequisites
-
-Python: Version 3.8 or higher.
-Virtual Environment: Recommended to isolate dependencies.
-API Keys:
-Groq API key (for LLM).
-Alpha Vantage API key (for stock data).
-
-
-
-Setup Instructions
-
-Clone the Repository (if applicable):
-git clone <repository-url>
-cd finadvise
-
-
-Create Virtual Environment:Create a virtual environment named env4:
-python3 -m venv env4
-
-
-Activate Virtual Environment:
-
-On macOS/Linux:source env4/bin/activate
-
-
-On Windows:env4\Scripts\activate
-
-
-
-
-Install Dependencies:Install required packages from requirements.txt:
+📦 Project Structure
+├── app.py                # Streamlit frontend and main app logic
+├── .env                  # API key and environment variables
+├── requirements.txt      # Python dependencies
+└── README.md             # Project documentation
+________________________________________
+⚙️ Setup Instructions
+1. Clone the Repository
+git clone https://github.com/your-username/csv-data-insights.git
+cd csv-data-insights
+2. Create and Activate Virtual Environment
+python -m venv venv
+source venv/bin/activate      # or venv\Scripts\activate on Windows
+3. Install Dependencies
 pip install -r requirements.txt
+4. Add API Keys
+Create a .env file in the root directory and add:
+GOOGLE_API_KEY=your_google_api_key
+PINECONE_API_KEY=your_pinecone_api_key
+5. Run the Application
+streamlit run app4.py
+________________________________________
+📚 Key Concepts in Use
+•	✅ Agent: Orchestrates tools to run analysis workflows
+•	🧰 Tools: Describe CSV, Embed & Store metadata, Search similar
+•	✂️ Chunking: Metadata split into digestible parts for embedding
+•	🧠 Embeddings: Using all-MiniLM-L6-v2 for semantic similarity
+•	📦 Vector Store: Pinecone for persistent embedding storage
+•	🖼️ LLM: Google Gemini for question-answering and UI responses
+•	🖥️ UI: Streamlit frontend for file upload and report interaction
+________________________________________
+📈 Example Output
+Dataset Summary:
+	age	employee_satisfaction	recent_salary	prior_salary	last_raise	employee_id
+count	1821	1821	1821	1821	1821	1821	
+mean	47.4849	65.34761	124521.5	117041	7480.488	2E+09	
+std	7.37373	20.59141	43997.97	41595.74	6361.387	525.8217	
+min	35	30	50011	43975	0	2E+09	
+25%	41	47	85275	80658	1962	2E+09	
+50%	47	65	124544	116950	6318	2E+09	
+75%	54	84	162981	153402	11720	2E+09	
+max	61	100	199951	199742	25995	2E+09	
+							
 
-Contents of requirements.txt:
-streamlit>=1.30.0
-langchain>=0.1.14
-langchain_groq>=0.1.4
-langgraph>=0.0.35
-python-dotenv>=1.0.0
-requests>=2.31.0
-
-
-Set Up Environment Variables:Create a .env file in the project root with your API keys:
-GROQ_API_KEY=<your-groq-api-key>
-ALPHA_VANTAGE_API_KEY=<your-alpha-vantage-api-key>
-
-
-Run the Application:Start the Streamlit app:
-streamlit run app.py
-
-Access the app at http://localhost:8501 in your browser.
-
-Deactivate Virtual Environment (when done):
-deactivate
-
-
-
-Usage
-
-Interface: Use the chat-based UI to:
-Check stock prices (e.g., "What’s the price of AAPL stock?").
-Track expenses (e.g., "Add $50 for groceries").
-Request budget summaries (e.g., "Show my budget").
-Seek financial advice (e.g., "How should I save for a house?").
-Share profile details (e.g., "I’m 30 and earn $50,000").
-
-
-Example Prompt:What’s a good budget plan for someone my age who earns $50,000 a year and wants to save for a car?
-
-
-High-Risk Queries: Queries like "Should I liquidate my retirement account?" trigger a simulated HITL response.
-
-Project Structure
-finadvise/
-├── env4/                   # Virtual environment directory
-├── .env                    # Environment variables (API keys)
-├── app.py                  # Main Streamlit application
-├── requirements.txt        # Python dependencies
-├── README.md               # Project overview and setup
-├── FinAdvise_Documentation.md  # Detailed documentation
-└── .gitignore              # Excludes env4/, .env
-
-Notes:
-Stock Data: Uses Alpha Vantage API for real-time stock prices. Free tier limits to 5 calls/minute; monitor usage or upgrade for higher limits.
-Debugging: Check terminal logs for API response details or errors (e.g., rate limits, invalid symbols).
-Security: Store API keys in .env to avoid hardcoding.
-Troubleshooting:
-Verify API keys in .env.
-Ensure internet connectivity for Alpha Vantage API.
-Upgrade pip if dependency issues arise: python -m pip install --upgrade pip.
+Semantic Query: "Find datasets similar to sales data from Q2"
+Results:
+ID: uploaded_data.csv_chunk_0, Score: 0.87
+ID: sales_2023_chunk_3, Score: 0.85
+...
+________________________________________
+👤 Ideal For
+•	Data analysts and data scientists
+•	Educators teaching data summarization and semantic search
+•	Developers building intelligent CSV analysis pipelines
